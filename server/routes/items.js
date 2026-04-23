@@ -66,7 +66,7 @@ router.delete('/:id', auth, async (req, res) => {
     const item = await Item.findById(req.params.id);
     if (!item) return res.status(404).json({ msg: 'Item not found' });
     if (item.user.toString() !== req.user.id) return res.status(401).json({ msg: 'Unauthorized' });
-    await item.remove();
+    await Item.findByIdAndDelete(req.params.id);
     res.json({ msg: 'Item deleted' });
   } catch (err) {
     res.status(500).json({ msg: 'Server error' });
